@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-11-18",
+    "timestamp": "2026-11-18T23:30:00-05:00",
+    "category": "Web Development - Delivery",
+    "project": "Technically Creative LLC - Website",
+    "status": "In Progress",
+    "decisions": "Add GA4 dataLayer event tracking via GTM; fix contact form email validation; skip the splash screen on desktop; rebuild the homepage hero CTAs as an audio-meter row; add a music volume slider; plan the January launch (local services, Gear Rundown podcast, Beech Grove classes, Discord changes) on a held branch that will not deploy until photos are ready.",
+    "risks_blockers": "GTM tags/triggers for the new events must be created and published or no data reaches GA4. Local services build is blocked on photos/art and on answers to the open questions in the plan. Music volume (gain 2.2) and light-mode styling were not tested by ear/eye in production. n8n quote-request webhook health was not checked (connector needed re-authorization).",
+    "next_steps": "Publish the GTM container and verify events in DebugView; star generate_lead/begin_checkout/purchase once they appear; answer plan section 6 questions and collect photos; re-authorize the n8n connector and check quote-request executions; resume build on feat/local-services-podcast-classes.",
+    "summary_bulleted": [
+      "Merged PR #48: dataLayer tracking (form_start, form_submit, generate_lead, view_item_list, begin_checkout, purchase, cta_click, tool_*), midi-to-tab next-step CTAs, contact email regex fix (rejected any email with an 's' before the @), desktop splash skip.",
+      "Configured GA4: key events generate_lead, begin_checkout, purchase; five custom dimensions (form_id, reason, location, link_text, tool_name); GTM triggers/tags guided.",
+      "Merged PR #49: audio-meter hero CTAs, framed raised banner video, raised cards on FAQ/Stats/Steps, louder music bed with limiter and a saved volume slider.",
+      "Wrote the January plan (docs/plans) for Indianapolis local services, Gear Rundown podcast page, Beech Grove classes and Discord free/paid channel split; held on a branch, not deployed."
+    ],
+    "artifacts_links": [
+      "https://github.com/TechnicallyCreative-Work/technically-creative-site/pull/48",
+      "https://github.com/TechnicallyCreative-Work/technically-creative-site/pull/49",
+      "docs/plans/2026-local-services-podcast-classes-discord.md"
+    ],
+    "tags": "web_dev, astro, analytics, ga4, gtm, ui, planning, daily_log",
+    "notes": "Local dev note: npm install --no-save added the missing @fontsource/doto so astro build works locally.",
+    "ai_summary": "Shipped site-wide analytics event tracking and a contact-form bug fix, restyled the homepage hero and cards, added a music volume slider, and drafted the held January launch plan.",
+    "webhook_url": "https://technicallycreative.app.n8n.cloud/webhook/daily-log",
+    "execution_mode": "production",
+    "header": { "content_type": "application/json" },
+    "params": {},
+    "query": {},
+    "body": {}
+  }
+]

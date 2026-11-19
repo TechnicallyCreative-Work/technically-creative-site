@@ -25,3 +25,8 @@ Follow the conventions below. When we improve the process, we'll bump to v2, v3,
 1) Save the JSON file in `daily-logs/`
 2) Commit with the convention above
 3) Append a short entry to this README under **Entries**
+
+### 2026-11-18 - Analytics, UI polish, January launch plan
+- **File:** `2026-11-18-analytics-ui-planning.json`
+- **Status:** Added
+- **Notes:** Shipped site-wide analytics event tracking and a contact-form bug fix, restyled the homepage hero and cards, added a music volume slider, and drafted the held January launch plan.
