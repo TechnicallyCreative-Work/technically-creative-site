@@ -36,10 +36,17 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     sitemap({
-      // Account/auth pages are noindex (see their per-page metadata) —
-      // keep them out of the sitemap too rather than submitting noindex URLs.
-      filter: (page) =>
-        !/\/(login|signup|account|forgot-password|reset-password)\/?$/.test(page) && !page.includes('/api/'),
+      // Pages that are noindex on purpose (account/auth pages and anything under
+      // /account/, the /tape app, and tag archives per src/config.yaml) stay out of
+      // the sitemap, so Google isn't asked to index pages that say noindex.
+      filter: (page) => {
+        const path = new URL(page).pathname.replace(/\/$/, '');
+        return (
+          !/^\/(login|signup|account|forgot-password|reset-password|tape)(\/|$)/.test(path) &&
+          !path.startsWith('/tag/') &&
+          !path.startsWith('/api/')
+        );
+      },
     }),
     mdx(),
     icon({
