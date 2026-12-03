@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Technically Creative — Shop</title>
+  <meta name="description" content="Ableton Basics lessons and ink-and-watercolor digital prints from Technically Creative, Indianapolis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --tc-primary: rgb(0 200 255);
+      --tc-secondary: rgb(155 48 255);
+      --tc-accent: rgb(255 51 153);
+      --heading: rgb(0 0 0);
+      --text: rgb(16 16 16);
+      --muted: rgb(16 16 16 / 72%);
+      --bg: rgb(255 255 255);
+      --card: rgb(255 255 255 / 85%);
+      --border: rgb(226 232 240 / 80%);
+      --shadow: 0 10px 25px -5px rgb(15 23 42 / 10%), 0 8px 10px -6px rgb(15 23 42 / 8%);
+      --soft: rgb(239 246 255 / 60%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --heading: rgb(247 248 248);
+        --text: rgb(229 236 246);
+        --muted: rgb(160 170 190 / 85%);
+        --bg: rgb(0 0 0);
+        --card: rgb(15 23 42 / 70%);
+        --border: rgb(51 65 85 / 60%);
+        --shadow: none;
+        --soft: transparent;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 16px/1.6 Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgb(230 220 255); color: rgb(10 10 20); }
+    a { color: inherit; }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--tc-primary); outline-offset: 3px; border-radius: 999px; }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .display, h1, h2, h3, .btn, .tag, .price, nav a {
+      font-family: Orbitron, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    /* Nav */
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 85%, transparent); border-bottom: 1px solid var(--border); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+    .logo { font-family: Orbitron, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; color: var(--heading); }
+    .logo span { color: var(--tc-primary); }
+    nav { display: flex; flex-wrap: wrap; }
+    nav a { position: relative; padding: 12px 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; transition: color .18s ease; }
+    nav a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--tc-primary); opacity: 0; transition: opacity .18s ease; }
+    nav a:hover, nav a:focus-visible { color: var(--tc-primary); }
+    nav a:hover::after, nav a:focus-visible::after { opacity: 1; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 72px 0 80px; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20%;
+      background:
+        radial-gradient(40% 50% at 15% 30%, rgb(0 200 255 / 22%), transparent 70%),
+        radial-gradient(35% 45% at 85% 20%, rgb(155 48 255 / 22%), transparent 70%),
+        radial-gradient(30% 40% at 70% 90%, rgb(255 51 153 / 14%), transparent 70%);
+      pointer-events: none;
+    }
+    .glass {
+      position: relative; max-width: 760px; padding: 40px;
+      background: var(--card); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow);
+    }
+    .tag { display: block; margin-bottom: 10px; color: var(--tc-secondary); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; }
+    h1 { margin: 0; color: var(--heading); font-size: clamp(30px, 5vw, 52px); font-weight: 900; line-height: 1.08; }
+    h1 em { font-style: normal; color: var(--tc-primary); }
+    .lede { margin: 18px 0 28px; font-size: 20px; color: var(--muted); max-width: 46ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 999px; border: 1px solid transparent; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+    .btn-primary { background: var(--tc-primary); border-color: var(--tc-primary); color: #fff; }
+    .btn-primary:hover { background: var(--tc-secondary); border-color: var(--tc-secondary); }
+    .btn-secondary { border-color: rgb(156 163 175); color: var(--heading); }
+    .btn-secondary:hover { background: rgb(243 244 246); }
+    @media (prefers-color-scheme: dark) { .btn-secondary:hover { background: rgb(30 41 59); } }
+    .btn-sm { padding: 10px 20px; font-size: 12px; }
+
+    /* Sections */
+    section.block { padding: 64px 0; }
+    section.block.alt { background: var(--soft); }
+    .head { max-width: 768px; margin: 0 auto 44px; text-align: center; }
+    h2 { margin: 0; color: var(--heading); font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; line-height: 1.15; letter-spacing: -0.005em; }
+    .head p { margin: 14px 0 0; font-size: 20px; color: var(--muted); }
+
+    /* Cards */
+    .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card {
+      display: flex; flex-direction: column; padding: 28px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow);
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--tc-primary); }
+    .card h3 { margin: 0 0 8px; color: var(--heading); font-size: 17px; font-weight: 700; line-height: 1.3; }
+    .card p { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+    .card .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .price { font-weight: 700; font-size: 15px; color: var(--heading); }
+    .price small { display: block; font-family: Inter, sans-serif; text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 12px; color: var(--muted); }
+    .num { font-family: Orbitron, sans-serif; font-weight: 900; font-size: 13px; color: var(--tc-primary); letter-spacing: 0.08em; margin-bottom: 6px; }
+
+    /* Featured course */
+    .feature {
+      display: grid; gap: 32px; grid-template-columns: 1.2fr 1fr; align-items: center;
+      padding: 40px; margin-bottom: 32px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .feature::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--tc-primary), var(--tc-secondary), var(--tc-accent)); }
+    .feature h3 { margin: 0 0 12px; color: var(--heading); font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; line-height: 1.2; }
+    .feature p { margin: 0 0 22px; color: var(--muted); }
+    .feature ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .feature li { display: flex; gap: 12px; align-items: baseline; font-size: 15px; }
+    .feature li b { font-family: Orbitron, sans-serif; color: var(--tc-primary); font-size: 12px; min-width: 22px; }
+    @media (max-width: 800px) { .feature { grid-template-columns: 1fr; padding: 28px; } .glass { padding: 28px; } }
+
+    /* Meter bar (nod to the site hero) */
+    .meter { display: flex; gap: 4px; align-items: flex-end; height: 28px; margin-bottom: 22px; }
+    .meter i { width: 6px; border-radius: 3px; background: var(--tc-primary); animation: lvl 1.4s ease-in-out infinite alternate; }
+    .meter i:nth-child(3n) { background: var(--tc-secondary); }
+    .meter i:nth-child(5n) { background: var(--tc-accent); }
+    @keyframes lvl { from { height: 20%; } to { height: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .meter i { animation: none; height: 60%; } .card:hover { transform: none; } }
+
+    /* Covers */
+    .card .cover { display: block; margin: -28px -28px 22px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 17px 17px 0 0; background: var(--border); }
+    .card .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+    .card:hover .cover img { transform: scale(1.04); }
+    .feature { grid-template-columns: minmax(240px, 360px) 1.2fr 1fr; }
+    .feature-cover { display: block; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+    .feature-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 1000px) { .feature { grid-template-columns: 1fr 1fr; } .feature ol { grid-column: 1 / -1; } }
+    @media (max-width: 800px) { .feature { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .card:hover .cover img { transform: none; } }
+
+    footer { border-top: 1px solid var(--border); padding: 36px 0; font-size: 14px; color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+    footer a { text-decoration: none; }
+    footer a:hover { text-decoration: underline; color: var(--tc-primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="https://techcre8.gumroad.com">Technically <span>Creative</span></a>
+      <nav aria-label="Sections">
+        <a href="#learn">Learn</a>
+        <a href="#art">Art</a>
+        <a href="#nature">Nature Series</a>
+        <a href="https://technicallycreative.work">Website</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="glass">
+          <div class="meter" aria-hidden="true">
+            <i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-1.1s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-1.3s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-1s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.8s"></i>
+          </div>
+          <span class="tag">Indianapolis · Music tech · Art</span>
+          <h1>Where music tech meets <em>creative craft</em></h1>
+          <p class="lede">Step-by-step Ableton lessons for people starting out, and ink-and-watercolor digital prints with a biomechanical twist.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://techcre8.gumroad.com/l/ABTS01">Start Ableton Basics</a>
+            <a class="btn btn-secondary" href="#art">Browse the art</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learn -->
+    <section class="block alt" id="learn">
+      <div class="wrap">
+        <div class="head">
+          <span class="tag">Learn</span>
+          <h2>Ableton Basics · Season 01</h2>
+          <p>Get from a blank Ableton Live screen to your first beat. Buy the full session, or pick up single modules.</p>
+        </div>
+
+        <div class="feature">
+          <a class="feature-cover" href="https://techcre8.gumroad.com/l/ABTS01"><img src="profile-covers/session01.webp" alt="Ableton Basics Session 01 cover" /></a>
+          <div>
+            <span class="tag">Full session</span>
+            <h3>Session 01: Orientation, Template &amp; Your First Beat</h3>
+            <p>The full video course (about 35 minutes), the ready-to-use <em>Music Production Basic.als</em> template, and a PDF reference sheet for settings, shortcuts and track types. Made for complete beginners.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://techcre8.gumroad.com/l/ABTS01">Get Session 01 · $27</a>
+            </div>
+          </div>
+          <ol>
+            <li><b>01</b>Session View &amp; Clip View</li>
+            <li><b>02</b>Settings That Actually Matter</li>
+            <li><b>03</b>MIDI Controller Setup</li>
+            <li><b>04</b>Building Your Production Template</li>
+            <li><b>05</b>Your First Beat Using Draw Mode</li>
+            <li><b>06</b>Key Controls &amp; Shortcuts Reference</li>
+          </ol>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/ABTS01M01" tabindex="-1" aria-hidden="true"><img src="profile-covers/module01.webp" alt="Module 01 cover" loading="lazy" /></a>
+            <div class="num">Module 01</div>
+            <h3>Session View &amp; Clip View</h3>
+            <p>Find your way around Live's two main views and what each one is for.</p>
+            <div class="foot"><span class="price">$5</span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/ABTS01M01">View</a></div>
+          </article>
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/ABTS01M02" tabindex="-1" aria-hidden="true"><img src="profile-covers/module02.webp" alt="Module 02 cover" loading="lazy" /></a>
+            <div class="num">Module 02</div>
+            <h3>Settings That Actually Matter</h3>
+            <p>The three settings to get right before you record: sample rate, buffer size and file folders.</p>
+            <div class="foot"><span class="price">$5</span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/ABTS01M02">View</a></div>
+          </article>
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/ABTS01M03" tabindex="-1" aria-hidden="true"><img src="profile-covers/module03.webp" alt="Module 03 cover" loading="lazy" /></a>
+            <div class="num">Module 03</div>
+            <h3>MIDI Controller Setup</h3>
+            <p>An MPK Mini Mk3 set up start to finish, with Takeover Mode explained.</p>
+            <div class="foot"><span class="price">$5</span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/ABTS01M03">View</a></div>
+          </article>
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/ABTS01M04" tabindex="-1" aria-hidden="true"><img src="profile-covers/module04.webp" alt="Module 04 cover" loading="lazy" /></a>
+            <div class="num">Module 04</div>
+            <h3>Building Your Production Template</h3>
+            <p>Drums, Bass, Guitar and Vocals tracks, saved as your default set.</p>
+            <div class="foot"><span class="price">$5</span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/ABTS01M04">View</a></div>
+          </article>
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/ABTS01M05" tabindex="-1" aria-hidden="true"><img src="profile-covers/module05.webp" alt="Module 05 cover" loading="lazy" /></a>
+            <div class="num">Module 05</div>
+            <h3>Your First Beat Using Draw Mode</h3>
+            <p>Program drums by hand and finish a loop you can build on.</p>
+            <div class="foot"><span class="price">$5</span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/ABTS01M05">View</a></div>
+          </article>
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/ABTS01M06" tabindex="-1" aria-hidden="true"><img src="profile-covers/module06.webp" alt="Module 06 cover" loading="lazy" /></a>
+            <div class="num">Module 06</div>
+            <h3>Key Controls &amp; Shortcuts Reference</h3>
+            <p>A reference sheet of the shortcuts you'll use every session.</p>
+            <div class="foot"><span class="price">$5</span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/ABTS01M06">View</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Art -->
+    <section class="block" id="art">
+      <div class="wrap">
+        <div class="head">
+          <span class="tag">Art</span>
+          <h2>Biomechanical &amp; dark sci-fi prints</h2>
+          <p>Ink-and-watercolor pieces as digital downloads. Most are pay what you want.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/birdsarentreal" tabindex="-1" aria-hidden="true"><img src="profile-covers/birds-arent-real.webp" alt="Birds Aren't Real, biomechanical bird print" loading="lazy" /></a>
+            <h3>Birds Aren't Real</h3>
+            <p>Biomechanical bird, ink &amp; watercolor digital print.</p>
+            <div class="foot"><span class="price">$7+<small>Pay what you want</small></span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/birdsarentreal">View</a></div>
+          </article>
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/CyberOwl" tabindex="-1" aria-hidden="true"><img src="profile-covers/hoos-watching.webp" alt="Hoo's Watching, biomechanical owl print" loading="lazy" /></a>
+            <h3>Hoo's Watching</h3>
+            <p>Biomechanical owl, ink &amp; watercolor digital print.</p>
+            <div class="foot"><span class="price">$7+<small>Pay what you want</small></span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/CyberOwl">View</a></div>
+          </article>
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/xeno" tabindex="-1" aria-hidden="true"><img src="profile-covers/xenomorph.webp" alt="Xenomorph dark sci-fi study" loading="lazy" /></a>
+            <h3>Xenomorph</h3>
+            <p>Dark sci-fi study.</p>
+            <div class="foot"><span class="price">$7+<small>Pay what you want</small></span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/xeno">View</a></div>
+          </article>
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/bloodskull" tabindex="-1" aria-hidden="true"><img src="profile-covers/bloodskull.webp" alt="BloodSkull expressionist skull print" loading="lazy" /></a>
+            <h3>BloodSkull</h3>
+            <p>Digital print.</p>
+            <div class="foot"><span class="price">$10+<small>Pay what you want</small></span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/bloodskull">View</a></div>
+          </article>
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/DREDD-Dark" tabindex="-1" aria-hidden="true"><img src="profile-covers/dredd.webp" alt="Dredd dark sci-fi fan art" loading="lazy" /></a>
+            <h3>Dredd</h3>
+            <p>Dark sci-fi fan art.</p>
+            <div class="foot"><span class="price">$5+<small>Pay what you want</small></span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/DREDD-Dark">View</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nature Series -->
+    <section class="block alt" id="nature">
+      <div class="wrap">
+        <div class="head">
+          <span class="tag">Nature Series</span>
+          <h2>Small creatures, close up</h2>
+          <p>Three prints, sold separately or together as a bundle.</p>
+        </div>
+        <div class="feature">
+          <a class="feature-cover" href="https://techcre8.gumroad.com/l/natureseriesbundle"><img src="profile-covers/nature-bundle.webp" alt="Nature Series Bundle cover" /></a>
+          <div>
+            <span class="tag">Bundle</span>
+            <h3>Nature Series Bundle</h3>
+            <p>Frog, Moth and Praying Mantis together for $20, instead of $24 bought separately.</p>
+            <div class="actions"><a class="btn btn-primary" href="https://techcre8.gumroad.com/l/natureseriesbundle">Get the bundle · $20</a></div>
+          </div>
+          <ol>
+            <li><b>01</b>Frog</li>
+            <li><b>02</b>Moth</li>
+            <li><b>03</b>Praying Mantis</li>
+          </ol>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/frog" tabindex="-1" aria-hidden="true"><img src="profile-covers/frog.webp" alt="Frog, Nature Series print" loading="lazy" /></a>
+            <h3>Frog</h3><p>Nature Series print.</p>
+            <div class="foot"><span class="price">$8</span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/frog">View</a></div>
+          </article>
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/moth" tabindex="-1" aria-hidden="true"><img src="profile-covers/moth.webp" alt="Moth, Nature Series print" loading="lazy" /></a>
+            <h3>Moth</h3><p>Nature Series print.</p>
+            <div class="foot"><span class="price">$8</span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/moth">View</a></div>
+          </article>
+          <article class="card">
+            <a class="cover" href="https://techcre8.gumroad.com/l/Mantis" tabindex="-1" aria-hidden="true"><img src="profile-covers/mantis.webp" alt="Praying Mantis, Nature Series print" loading="lazy" /></a>
+            <h3>Praying Mantis</h3><p>Nature Series print.</p>
+            <div class="foot"><span class="price">$8</span><a class="btn btn-secondary btn-sm" href="https://techcre8.gumroad.com/l/Mantis">View</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Technically Creative LLC · Indianapolis</span>
+      <span><a href="https://technicallycreative.work">technicallycreative.work</a> · <a href="https://techcre8.gumroad.com">techcre8.gumroad.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
