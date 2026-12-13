@@ -1,7 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-import { subscribeToMailerLite } from '~/lib/mailerlite';
+import { NEWSLETTER_GROUP_ID, subscribeToMailerLite } from '~/lib/mailerlite';
 import { upsertHubspotContact } from '~/lib/hubspot';
 
 // Free Drive Hygiene download: the visitor gives an email, we add it to MailerLite
@@ -26,10 +26,15 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ error: 'Enter a valid email address.' }, 400);
   }
 
-  // MAILERLITE_GROUP_ID_DRIVE_HYGIENE is optional: without it the subscriber is
-  // still added to MailerLite, just not to a group.
+  // Every sign-up joins "TechCre8 General" (which sends the welcome email) and, when
+  // MAILERLITE_GROUP_ID_DRIVE_HYGIENE is set, the Drive Hygiene group too.
+  const addToMailerLite = async () => {
+    await subscribeToMailerLite(email, NEWSLETTER_GROUP_ID);
+    const driveHygieneGroup = import.meta.env.MAILERLITE_GROUP_ID_DRIVE_HYGIENE;
+    if (driveHygieneGroup) await subscribeToMailerLite(email, driveHygieneGroup);
+  };
   const results = await Promise.allSettled([
-    subscribeToMailerLite(email, import.meta.env.MAILERLITE_GROUP_ID_DRIVE_HYGIENE || undefined),
+    addToMailerLite(),
     upsertHubspotContact(email, { leadSource: 'Drive Hygiene' }),
   ]);
   results.forEach((result) => {
