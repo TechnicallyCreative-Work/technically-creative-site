@@ -10,7 +10,7 @@ import { headerData } from '~/navigation';
 
 const metadata = {
   title: 'Tools — Technically Creative LLC',
-  description: 'Free browser-based tools built by Technically Creative — starting with TechCre8 Midi to Tab, a MIDI to guitar tab converter.',
+  description: 'Free tools built by Technically Creative — TechCre8 Midi to Tab, a MIDI to guitar tab converter, and Drive Hygiene, a Google Drive clean-up tool.',
 };
 
 // Add new entries here as more tools ship — each renders as a card below.
@@ -23,6 +23,16 @@ const tools = [
       'Drop in a .mid file and get back an ASCII guitar tab, an interactive fretboard map, and a fingering guide — with AI-assisted key and playability notes.',
     icon: 'tabler:piano',
     href: getPermalink('/midi-to-tab'),
+    status: 'live',
+  },
+  {
+    slug: 'drive-hygiene',
+    name: 'Drive Hygiene',
+    tagline: 'Google Drive clean-up',
+    description:
+      'A free Google Sheets tool that finds duplicate files, messy names and misfiled folders. You review every change first, and everything can be undone.',
+    icon: 'tabler:folders',
+    href: getPermalink('/drive-hygiene'),
     status: 'live',
   },
 ];
