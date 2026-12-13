@@ -1,0 +1,212 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Header from '~/components/widgets/Header.astro';
+import BrandBanner from '~/components/widgets/BrandBanner.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { Icon } from 'astro-icon/components';
+import { getPermalink } from '~/utils/permalinks';
+import { headerData } from '~/navigation';
+
+const metadata = {
+  title: 'Drive Hygiene — Free Google Drive Clean-up Tool',
+  description:
+    'A free Google Sheets tool that finds duplicate files, messy names and misfiled folders in Google Drive. Review everything first; only the rows you tick change.',
+};
+
+const features = [
+  {
+    icon: 'tabler:copy',
+    title: 'Find exact duplicates',
+    text: 'Same size and same fingerprint, grouped with one copy marked to keep. Computer backups are left alone.',
+  },
+  {
+    icon: 'tabler:eye-check',
+    title: 'Review before anything changes',
+    text: 'Every scan is a dry run. Reports land in tabs; only the rows you tick get applied.',
+  },
+  {
+    icon: 'tabler:arrow-back-up',
+    title: 'Undo every change',
+    text: 'Trash stays restorable for 30 days, and the Log tab reverses renames, moves and trash.',
+  },
+  {
+    icon: 'tabler:progress',
+    title: 'Live progress bar',
+    text: 'Big drives scan in batches that restart themselves, with a progress bar the whole way.',
+  },
+  {
+    icon: 'tabler:folders',
+    title: 'Folder plan and naming',
+    text: 'List the folders you want and get the missing ones proposed. Optional social media naming built in.',
+  },
+  {
+    icon: 'tabler:lock',
+    title: 'Runs in your own Google account',
+    text: 'Your copy lives in your own Google Sheet. Your files and file list stay with you.',
+  },
+];
+
+const inputClass = 'mt-1 block w-full tc-input rounded-lg border px-3 py-3 text-base';
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="header">
+    <Header
+      links={headerData.links}
+      actions={[{ text: 'Hire me', href: getPermalink('/contact#form') }]}
+      isSticky
+      showToggleTheme
+    />
+  </Fragment>
+  <BrandBanner />
+
+  <div class="container pt-10 pb-2 md:pt-14">
+    <p class="text-sm font-semibold uppercase tracking-widest text-primary">Free tool · Google Sheets</p>
+    <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+      Drive Hygiene: clean up Google Drive without the guesswork
+    </h1>
+    <p class="mt-3 max-w-2xl text-muted dark:text-slate-400">
+      Finds duplicate files, messy names and misfiled folders, shows you everything first, and only changes what you
+      tick. Paste it into a Google Sheet and you're scanning in about five minutes.
+    </p>
+  </div>
+
+  <WidgetWrapper id="download" containerClass="max-w-xl mx-auto py-4 md:py-8">
+    <form id="dh-form" novalidate class="rounded-2xl p-5 sm:p-8 tc-card">
+      <div id="dh-ask">
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white">Get the free download</h2>
+        <p class="mt-1 text-sm text-muted dark:text-slate-400">
+          Enter your email and the download appears right here. Includes the script and a step-by-step install guide.
+        </p>
+        <div class="mt-4">
+          <label for="dh-email" class="block text-sm font-medium text-slate-900 dark:text-white">Email</label>
+          <input id="dh-email" name="email" type="email" required autocomplete="email" class={inputClass} />
+        </div>
+
+        <!-- Honeypot: real visitors never see or fill this. -->
+        <div class="hidden" aria-hidden="true">
+          <label for="dh-website">Leave this field empty</label>
+          <input id="dh-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <p id="dh-error" class="mt-3 hidden text-sm text-rose-600" role="alert"></p>
+
+        <button
+          type="submit"
+          id="dh-submit"
+          class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg tc-btn-primary border px-4 py-3 text-base font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <svg id="dh-spinner" class="hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity="0.25"></circle>
+            <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+          </svg>
+          <span id="dh-submit-label">Get Drive Hygiene</span>
+        </button>
+        <p class="mt-4 text-center text-xs text-muted dark:text-slate-400">
+          You'll also get occasional emails from TechCre8. Unsubscribe any time.
+        </p>
+      </div>
+
+      <div id="dh-ready" class="hidden text-center" role="status">
+        <Icon name="tabler:circle-check" class="mx-auto h-12 w-12 text-emerald-500" />
+        <h2 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">Your download is ready</h2>
+        <p class="mt-1 text-sm text-muted dark:text-slate-400">
+          Unzip it, then open the install guide. It walks you through the five-minute setup.
+        </p>
+        <a
+          id="dh-link"
+          href="#"
+          download
+          class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg tc-btn-primary border px-4 py-3 text-base font-semibold text-white"
+        >
+          <Icon name="tabler:download" class="h-5 w-5" />
+          Download Drive Hygiene (.zip)
+        </a>
+      </div>
+    </form>
+  </WidgetWrapper>
+
+  <WidgetWrapper id="features" containerClass="max-w-6xl mx-auto py-8 md:py-12">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map(({ icon, title, text }) => (
+          <div class="flex flex-col rounded-2xl p-5 tc-card">
+            <Icon name={icon} class="h-8 w-8 text-primary" />
+            <p class="mt-3 font-semibold text-slate-900 dark:text-white">{title}</p>
+            <p class="mt-1 text-sm text-muted dark:text-slate-400">{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
+
+  <WidgetWrapper id="how" containerClass="max-w-3xl mx-auto py-8 md:py-12">
+    <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl">How it works</h2>
+    <ol class="mt-4 list-decimal space-y-2 pl-5 text-muted dark:text-slate-400">
+      <li>Paste the script into a new Google Sheet and add the Drive API service. The guide shows each click.</li>
+      <li>Open the scan panel, pick drives and file types, and start a scan.</li>
+      <li>Read the Duplicates, Renames, Moves and Structure reports. Nothing has changed yet.</li>
+      <li>Tick the rows you agree with and apply them. Undo anything from the Log tab.</li>
+    </ol>
+  </WidgetWrapper>
+
+  <CallToAction
+    title="Want your whole file system sorted for you?"
+    subtitle="Folder structures, naming standards and automations that keep things tidy are part of what I do. Let's talk."
+    actions={[{ variant: 'primary', text: 'Start a project', href: getPermalink('/contact#form') }]}
+  />
+</Layout>
+
+<script>
+  const form = document.getElementById('dh-form') as HTMLFormElement | null;
+  const emailInput = document.getElementById('dh-email') as HTMLInputElement | null;
+  const honeypot = document.getElementById('dh-website') as HTMLInputElement | null;
+  const errorEl = document.getElementById('dh-error');
+  const submitBtn = document.getElementById('dh-submit') as HTMLButtonElement | null;
+  const spinner = document.getElementById('dh-spinner');
+  const label = document.getElementById('dh-submit-label');
+  const askEl = document.getElementById('dh-ask');
+  const readyEl = document.getElementById('dh-ready');
+  const link = document.getElementById('dh-link') as HTMLAnchorElement | null;
+
+  function setBusy(busy: boolean) {
+    if (submitBtn) submitBtn.disabled = busy;
+    spinner?.classList.toggle('hidden', !busy);
+    if (label) label.textContent = busy ? 'Getting your download…' : 'Get Drive Hygiene';
+  }
+
+  function showError(message: string) {
+    if (!errorEl) return;
+    errorEl.textContent = message;
+    errorEl.classList.remove('hidden');
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    errorEl?.classList.add('hidden');
+    const email = emailInput?.value.trim() ?? '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('Enter a valid email address.');
+      return;
+    }
+
+    setBusy(true);
+    try {
+      const response = await fetch('/api/drive-hygiene/capture-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, website: honeypot?.value ?? '' }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.downloadUrl) throw new Error(data.error || 'Something went wrong. Please try again.');
+      if (link) link.href = data.downloadUrl;
+      askEl?.classList.add('hidden');
+      readyEl?.classList.remove('hidden');
+    } catch (error) {
+      showError(error instanceof Error ? error.message : 'Something went wrong. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  });
+</script>
