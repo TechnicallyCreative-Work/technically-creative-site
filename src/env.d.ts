@@ -26,7 +26,8 @@ declare global {
     readonly STRIPE_WEBHOOK_SECRET: string;
     readonly PUBLIC_SITE_URL: string;
     readonly MAILERLITE_API_KEY: string;
-    readonly MAILERLITE_GROUP_ID_NOTEMAPPER: string;
+    readonly MAILERLITE_GROUP_ID_NOTEMAPPER?: string;
+    readonly MAILERLITE_GROUP_ID_DRIVE_HYGIENE?: string;
     readonly RESEND_API_KEY: string;
     readonly HUBSPOT_PRIVATE_APP_TOKEN: string;
     readonly N8N_MIDI_TO_TAB_REPORT_WEBHOOK?: string;

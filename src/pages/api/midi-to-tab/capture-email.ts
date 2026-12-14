@@ -3,7 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { createSupabaseServiceRoleClient } from '~/lib/supabase-server';
 import { getOrCreateUsageRow, type MidiToTabUsageRow } from '~/lib/midi-to-tab-usage';
-import { subscribeToMailerLite } from '~/lib/mailerlite';
+import { MIDI_TO_TAB_GROUP_ID, subscribeToMailerLite } from '~/lib/mailerlite';
 import { upsertHubspotContact } from '~/lib/hubspot';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -46,7 +46,7 @@ export const POST: APIRoute = async ({ request, cookies, locals }) => {
   // Best-effort marketing side-effects — the row write above is the actual
   // gate state, so a MailerLite/HubSpot hiccup shouldn't block the visitor.
   const results = await Promise.allSettled([
-    subscribeToMailerLite(email, import.meta.env.MAILERLITE_GROUP_ID_NOTEMAPPER),
+    subscribeToMailerLite(email, MIDI_TO_TAB_GROUP_ID),
     upsertHubspotContact(email, { leadSource: 'NoteMapper' }),
   ]);
   results.forEach((result) => {
