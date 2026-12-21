@@ -1,13 +1,27 @@
 // Server-only HubSpot client. Never import this from a client-side script —
 // it holds the secret Private App token.
 export async function upsertHubspotContact(email: string, props: { leadSource?: string } = {}) {
+  try {
+    return await upsertWithProperties(email, props.leadSource);
+  } catch (err) {
+    // If the notemapper_lead_source property is missing in HubSpot, save the contact
+    // without it rather than losing the lead (every Midi to Tab lead failed this way).
+    if (props.leadSource && err instanceof Error && err.message.includes('notemapper_lead_source')) {
+      console.warn('HubSpot property notemapper_lead_source is missing; saving contact without lead source.');
+      return upsertWithProperties(email);
+    }
+    throw err;
+  }
+}
+
+async function upsertWithProperties(email: string, leadSource?: string) {
   const token = import.meta.env.HUBSPOT_PRIVATE_APP_TOKEN;
   const properties = {
     email,
     // notemapper_lead_source is a plain text property, separate from the
     // curated "how did you hear about us" referral_source dropdown (which is
     // a fixed picklist that rejects arbitrary values like "Midi to Tab").
-    ...(props.leadSource ? { notemapper_lead_source: props.leadSource } : {}),
+    ...(leadSource ? { notemapper_lead_source: leadSource } : {}),
   };
 
   // Upsert by email — HubSpot updates the existing contact if one matches,

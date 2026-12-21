@@ -5,6 +5,13 @@
 // and the account-page newsletter toggle.
 export const NEWSLETTER_GROUP_ID = '189906690472150665';
 
+// Group IDs are not secrets, so they live here as defaults. An env var can still
+// override one, but a missing env var no longer drops sign-ups into no group
+// (that is what happened to Midi to Tab sign-ups: MAILERLITE_GROUP_ID_NOTEMAPPER
+// was never set in Netlify, so they landed in MailerLite with no group at all).
+export const MIDI_TO_TAB_GROUP_ID = import.meta.env.MAILERLITE_GROUP_ID_NOTEMAPPER || '198596394620028888'; // "MidiNoteMapper WebApp"
+export const DRIVE_HYGIENE_GROUP_ID = import.meta.env.MAILERLITE_GROUP_ID_DRIVE_HYGIENE || '206764697048843595'; // "Drive Hygiene"
+
 function authHeaders() {
   return {
     Authorization: `Bearer ${import.meta.env.MAILERLITE_API_KEY}`,
