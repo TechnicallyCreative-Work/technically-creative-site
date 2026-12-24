@@ -1,0 +1,140 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Header from '~/components/widgets/Header.astro';
+import BrandBanner from '~/components/widgets/BrandBanner.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Pricing from '~/components/widgets/Pricing.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { headerData } from '~/navigation';
+import { quickFixes, bookingHref, HOURLY_RATE, type QuickFix } from '~/data/quickFixes';
+
+const metadata = {
+  title: 'Quick Fixes: Fixed-Price Audio & Tech Micro Services | Technically Creative',
+  description:
+    'Book a 1 to 3 hour fixed-price fix: denoise a track, record a guitar part, master a song, tune a vocal, or fix an Ableton or automation problem. Pay when you book.',
+};
+
+const links = headerData.links;
+
+const toPrice = (fix: QuickFix) => ({
+  title: fix.title,
+  subtitle: fix.subtitle,
+  price: String(fix.hours * HOURLY_RATE),
+  period: fix.hours === 1 ? '1 hour slot' : `${fix.hours} hour slot`,
+  items: [
+    ...fix.includes.map((description) => ({ description })),
+    { description: `You send: ${fix.send}`, icon: 'tabler:upload' },
+  ],
+  callToAction: {
+    text: fix.hours === 1 ? 'Book 1 hour' : `Book ${fix.hours} hours`,
+    href: bookingHref(fix.hours),
+  },
+});
+
+const audio = quickFixes.filter((f) => f.category === 'audio').map(toPrice);
+const tech = quickFixes.filter((f) => f.category === 'tech').map(toPrice);
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="header">
+    <Header links={links} isSticky showToggleTheme />
+  </Fragment>
+
+  <BrandBanner />
+
+  <div class="container pt-10 pb-2 md:pt-14">
+    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">Quick Fixes: Small Jobs, Fixed Prices</h1>
+    <p class="mt-3 max-w-2xl text-muted dark:text-slate-400">
+      One focused task, done in a 1 to 3 hour slot you book and pay for up front. ${HOURLY_RATE} per hour, no quotes,
+      no back and forth. Delivered by an M.S. Music Technology producer and PMP-certified project manager.
+    </p>
+  </div>
+
+  <Steps
+    id="quick-fix-flow"
+    title="How booking works"
+    items={[
+      {
+        title: 'Pick a fix',
+        description: 'Each fix below shows its slot length and price. Need two fixes? Book a longer slot and list both.',
+        icon: 'tabler:list-check',
+      },
+      {
+        title: 'Book and pay',
+        description:
+          'The button opens my booking calendar. Choose a time, answer a few questions, and pay securely by card, Apple Pay or Google Pay.',
+        icon: 'tabler:calendar-dollar',
+      },
+      {
+        title: 'Send your files',
+        description:
+          'Share a link to your files (Google Drive, Dropbox or WeTransfer) in the booking form or at least 24 hours before your slot.',
+        icon: 'tabler:cloud-upload',
+      },
+      {
+        title: 'I work in your slot',
+        description:
+          'Your booked time is reserved for your job only. Files come back by the end of the next business day, with one small revision included.',
+        icon: 'tabler:circle-check',
+      },
+    ]}
+  />
+
+  <Pricing
+    id="audio-fixes"
+    tagline="Audio"
+    title="Audio quick fixes"
+    subtitle="Cleanup, guitar, vocals, mastering and sound effects."
+    prices={audio}
+  />
+
+  <Pricing
+    id="tech-fixes"
+    tagline="Tech"
+    title="Studio and automation fixes"
+    subtitle="Done live on a screen share, so you learn the fix too."
+    prices={tech}
+  />
+
+  <FAQs
+    id="quick-fix-faqs"
+    title="Good to know"
+    items={[
+      {
+        title: 'What if my job needs more time?',
+        description:
+          'If I can see it will not fit, I tell you before your slot and you can move to a longer one or get a full refund. Bigger projects like full mixes have their own pages under Services.',
+      },
+      {
+        title: 'Can I cancel or reschedule?',
+        description:
+          'Yes. Reschedule from your confirmation email, or cancel at least 24 hours before your slot for a full refund.',
+      },
+      {
+        title: 'Do I need to be there during the slot?',
+        description:
+          'Only for the Ableton and automation fixes, which happen on a screen share. Audio fixes are done in the studio while you get on with your day.',
+      },
+      {
+        title: 'Do you use AI to make music?',
+        description: 'No. Every part, edit and master is done by hand. AI never writes or performs your music.',
+      },
+      {
+        title: 'What file formats do you accept?',
+        description:
+          'WAV or AIFF is best. I work with stems from Ableton, Logic, Pro Tools, Reaper and FL Studio.',
+      },
+      {
+        title: 'Who owns the result?',
+        description: 'You do. Once your slot is paid, everything I deliver for your project is yours to release.',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Not sure which fix you need?"
+    subtitle="Send a short note about the problem and I will point you to the right slot."
+    actions={[{ variant: 'primary', text: 'Ask a question', href: '/contact#form' }]}
+  />
+</Layout>
