@@ -69,6 +69,7 @@ export const footerData = {
     {
       title: 'Services',
       links: [
+        { text: 'Quick Fixes', href: getPermalink('/services/quick-fixes') },
         { text: 'Mixing & Mastering', href: getPermalink('/services/mixing-mastering') },
         { text: 'Sound Design & Foley', href: getPermalink('/services/sound-design-foley') },
         { text: 'Music Technology Consulting', href: getPermalink('/services/music-technology-consulting') },

@@ -54,6 +54,13 @@ const offerings = serviceOfferings.map(({ slug, title, description, meta, logo, 
     <CategoryGrid items={offerings} />
   </WidgetWrapper>
 
+  <!-- Quick fixes -->
+  <CallToAction
+    title="Just need one small thing fixed?"
+    subtitle="Denoise a track, record a guitar part, master a song. Fixed prices from $60, booked and paid in one step."
+    actions={[{ variant: 'primary', text: 'See Quick Fixes', href: '/services/quick-fixes' }]}
+  />
+
   <!-- Process -->
   <Content
     id="process"
